@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedBot — الموقع الرسمي، الأوامر، الخصوصية والشروط</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#04060A',
+            indigoAccent: '#6366F1',
+            emeraldAccent: '#10B981',
+            skyAccent: '#0EA5E9',
+            amberAccent: '#F59E0B',
+            roseAccent: '#F43F5E',
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(15, 23, 42, 0.38) 100%);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-strong: rgba(255, 255, 255, 0.32);
+      --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 1px 0 rgba(255, 255, 255, 0.06);
+      --glass-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #04060A;
+      color: #F8FAFC;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body[data-lang="ar"] {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body[data-lang="en"] {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animated Liquid Background Orbs */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.16), transparent 46%),
+        #04060A;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      will-change: transform;
+      animation: liquidFloat 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 34rem;
+      height: 34rem;
+      top: -10rem;
+      right: 10%;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      animation-duration: 20s;
+    }
+
+    .orb-2 {
+      width: 30rem;
+      height: 30rem;
+      top: 35%;
+      left: -6rem;
+      background: linear-gradient(135deg, #10B981, #06B6D4);
+      animation-duration: 24s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 28rem;
+      height: 28rem;
+      bottom: -8rem;
+      right: 20%;
+      background: linear-gradient(135deg, #0EA5E9, #6366F1);
+      animation-duration: 22s;
+      animation-delay: -9s;
+    }
+
+    .orb-4 {
+      width: 22rem;
+      height: 22rem;
+      top: 15%;
+      left: 35%;
+      background: linear-gradient(135deg, #EC4899, #6366F1);
+      opacity: 0.25;
+      animation-duration: 26s;
+      animation-delay: -12s;
+    }
+
+    @keyframes liquidFloat {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      33% { transform: translate(45px, -35px) scale(1.08) rotate(12deg); }
+      66% { transform: translate(-35px, 40px) scale(0.95) rotate(-10deg); }
+      100% { transform: translate(25px, 25px) scale(1.05) rotate(6deg); }
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 88%);
+    }
+
+    /* True Liquid Glass Material */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+      overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 32%,
+        transparent 60%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      z-index: 0;
+    }
+
+    .liquid-glass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .liquid-glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 55%, rgba(10, 14, 24, 0.45) 100%);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 36px -12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .liquid-glass-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(255, 255, 255, 0.34);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(99, 102, 241, 0.09) 55%, rgba(10, 14, 24, 0.52) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 22px 48px -12px rgba(99, 102, 241, 0.32);
+    }
+
+    /* Liquid Glass Specular Cursor Sheen */
+    .glass-sheen {
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .glass-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.13), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .glass-sheen:hover::after {
+      opacity: 1;
+    }
+
+    /* Liquid Pill Nav */
+    .nav-liquid {
+      background: rgba(8, 11, 20, 0.55);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-pill-active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(99, 102, 241, 0.28), rgba(16, 185, 129, 0.18));
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      color: #FFFFFF !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 18px -6px rgba(99, 102, 241, 0.45);
+    }
+
+    /* Liquid Glass Buttons */
+    .btn-liquid-primary {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.92), rgba(56, 189, 248, 0.85), rgba(16, 185, 129, 0.9));
+      background-size: 180% 180%;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 12px 30px -6px rgba(99, 102, 241, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .btn-liquid-primary:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 16px 38px -6px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-liquid-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .btn-liquid-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+
+    @keyframes floatEmblem {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .animate-emblem {
+      animation: floatEmblem 6s ease-in-out infinite;
+    }
+
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .view-animate {
+      animation: fadeInView 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #04060A; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.65);
+    }
+
+    /* Accordion styling */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-open .accordion-content {
+      max-height: 260px;
+    }
+    .accordion-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body data-lang="ar" class="selection:bg-indigo-500/35 selection:text-white flex flex-col min-h-screen">
+
+  <!-- Animated Liquid Glass Ambient Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+    <div class="liquid-orb orb-4"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Liquid Glass Header -->
+  <header class="sticky top-0 z-40 nav-liquid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[4.5rem] flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-start group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg group-hover:border-indigo-300/70 transition">
+          <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MedBot Logo">
+            <path d="M18 22L41 30V65C41 72.732 34.732 79 27 79H25C21.134 79 18 75.866 18 72V22Z" fill="#FFFFFF"/>
+            <path d="M44 31L50 37L56 31V56C56 61.5228 53.3137 66 50 66C46.6863 66 44 61.5228 44 56V31Z" fill="#FFFFFF"/>
+            <path d="M59 30L82 22V72C82 75.866 78.866 79 75 79H73C65.268 79 59 72.732 59 65V30Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-black text-base sm:text-lg tracking-tight text-white">MedBot</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/35">
+              v2.0
+            </span>
+          </div>
+          <p id="brand-tagline" class="text-[11px] text-slate-300 hidden sm:block">إدارة • 36 لعبة • نقاط ومتجر</p>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Pill -->
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-2xl bg-white/[0.06] border border-white/15 backdrop-blur-xl" aria-label="Primary">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent transition nav-pill-active">الرئيسية</button>
+        <button data-nav="commands" onclick="navigateTo('commands')" class="nav-link px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent transition">الأوامر والألعاب</button>
+        <button data-nav="features" onclick="navigateTo('features')" class="nav-link px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent transition">الأنظمة والمزايا</button>
+        <button data-nav="privacy" onclick="navigateTo('privacy')" class="nav-link px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent transition">الخصوصية</button>
+        <button data-nav="terms" onclick="navigateTo('terms')" class="nav-link px-4 py-1.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent transition">الشروط</button>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleLanguage()"
+          class="btn-liquid-ghost px-3 py-2 rounded-xl text-xs font-extrabold text-white flex items-center gap-1.5"
+          title="تبديل اللغة / Switch Language"
+        >
+          <span>🌐</span>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openInviteModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 btn-liquid-ghost px-3.5 py-2 rounded-xl text-xs font-bold text-white"
+        >
+          <span id="checklist-btn-text">دليل الإضافة</span>
+        </button>
+
+        <a
+          href="https://discord.com/oauth2/authorize?client_id=891281093330878494&permissions=8&integration_type=0&scope=bot%20applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-liquid-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-white"
+        >
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span id="nav-invite-label">إضافة البوت</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden btn-liquid-ghost p-2 rounded-xl text-white"
+          aria-label="Menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/15 bg-black/70 backdrop-blur-2xl px-4 py-3 space-y-1.5">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false);" class="nav-link w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent nav-pill-active">الرئيسية</button>
+      <button data-nav="commands" onclick="navigateTo('commands'); toggleMobileMenu(false);" class="nav-link w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent">الأوامر والألعاب</button>
+      <button data-nav="features" onclick="navigateTo('features'); toggleMobileMenu(false);" class="nav-link w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent">الأنظمة والمزايا</button>
+      <button data-nav="privacy" onclick="navigateTo('privacy'); toggleMobileMenu(false);" class="nav-link w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent">سياسة الخصوصية</button>
+      <button data-nav="terms" onclick="navigateTo('terms'); toggleMobileMenu(false);" class="nav-link w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 border border-transparent">شروط الخدمة</button>
+      <button type="button" onclick="openInviteModal(); toggleMobileMenu(false);" class="w-full text-start px-4 py-2.5 rounded-xl text-sm font-bold text-indigo-200 hover:bg-white/10">📋 دليل الإضافة والصلاحيات</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+    <!-- =====================================================
+         VIEW 1: HOME
+    ====================================================== -->
+    <section id="view-home" class="view-animate space-y-14 sm:space-y-20">
+      <!-- Hero Liquid Glass Card -->
+      <div class="liquid-glass glass-sheen rounded-[2rem] p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-md text-xs font-extrabold text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34D399] animate-pulse"></span>
+              <span id="hero-badge">إصدار MedBot v2.0 • 90+ أمر سلاش • 36 لعبة تفاعلية</span>
+            </div>
+
+            <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-[3.4rem] font-black tracking-tight text-white leading-[1.18]">
+              تجربة ديسكورد فاخرة مع <span class="text-transparent bg-clip-text bg-gradient-to-l from-emerald-300 via-sky-300 to-indigo-300">MedBot</span> بتصميم زجاجي سائل
+            </h1>
+
+            <p id="hero-subtitle" class="text-slate-200/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+              منصة بوت متكاملة للسيرفرات العربية والإنجليزية: حماية تلقائية (AutoMod)، إدارة كاملة، صالة ألعاب موسّعة بـ 36 لعبة تشمل المحكمة والإمبوستر، 85 علمًا وعاصمة، نظام نقاط ومهام يومية وأسبوعية، ومتجر ألقاب متكامل.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://discord.com/oauth2/authorize?client_id=891281093330878494&permissions=8&integration_type=0&scope=bot%20applications.commands"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-liquid-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-extrabold text-white"
+              >
+                <span>🚀</span>
+                <span id="hero-invite-text">أضف MedBot إلى سيرفرك</span>
+              </a>
+
+              <button type="button" onclick="navigateTo('commands')" class="btn-liquid-ghost inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-bold text-white">
+                <span>🧭</span>
+                <span id="explore-cmds-text">تصفّح الأوامر</span>
+              </button>
+
+              <button type="button" onclick="copyInviteLink()" class="btn-liquid-ghost inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold text-slate-100">
+                <span>🔗</span>
+                <span id="copy-invite-text">نسخ الرابط</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
+              <button type="button" onclick="navigateTo('privacy')" class="hover:text-white underline underline-offset-4 transition" id="hero-link-privacy">سياسة الخصوصية</button>
+              <span class="opacity-40">•</span>
+              <button type="button" onclick="navigateTo('terms')" class="hover:text-white underline underline-offset-4 transition" id="hero-link-terms">شروط الخدمة</button>
+              <span class="opacity-40">•</span>
+              <span class="font-mono text-emerald-300" id="hero-guild-only">السيرفرات فقط (لا يعمل بالخاص)</span>
+            </div>
+          </div>
+
+          <!-- Floating Liquid Glass Bot Card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-sm rounded-[2rem] liquid-glass-card glass-sheen p-7 flex flex-col items-center text-center animate-emblem">
+              <div class="w-28 h-28 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/30 flex items-center justify-center shadow-[0_0_50px_-10px_rgba(99,102,241,0.6)] mb-5">
+                <svg viewBox="0 0 100 100" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 22L41 30V65C41 72.732 34.732 79 27 79H25C21.134 79 18 75.866 18 72V22Z" fill="#FFFFFF"/>
+                  <path d="M44 31L50 37L56 31V56C56 61.5228 53.3137 66 50 66C46.6863 66 44 61.5228 44 56V31Z" fill="#FFFFFF"/>
+                  <path d="M59 30L82 22V72C82 75.866 78.866 79 75 79H73C65.268 79 59 72.732 59 65V30Z" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <h2 class="text-2xl font-black text-white">MedBot</h2>
+              <p class="text-xs text-slate-300 mt-1 font-mono">ID: 891281093330878494</p>
+              <div class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-[11px] font-bold text-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Online • Playing /help</span>
+              </div>
+
+              <div class="w-full grid grid-cols-2 gap-2.5 mt-6 pt-5 border-t border-white/15">
+                <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <div class="text-xl font-black text-indigo-300">90+</div>
+                  <div class="text-[11px] text-slate-300" id="stat-cmds">أمر سلاش</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <div class="text-xl font-black text-emerald-300">36</div>
+                  <div class="text-[11px] text-slate-300" id="stat-games">لعبة تفاعلية</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <div class="text-xl font-black text-sky-300">85</div>
+                  <div class="text-[11px] text-slate-300" id="stat-flags">علم دولة</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                  <div class="text-xl font-black text-amber-300">85</div>
+                  <div class="text-[11px] text-slate-300" id="stat-capitals">عاصمة</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Pillars -->
+      <div class="space-y-6">
+        <div class="text-center sm:text-start">
+          <h2 id="pillars-title" class="text-2xl sm:text-3xl font-black text-white">أقسام متكاملة بتناغم مثالي</h2>
+          <p id="pillars-desc" class="text-slate-300 text-sm mt-1">كل نظام مأخوذ ومطابق تمامًا لملف البوت الحالي medbot-v2.py</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-300/35 flex items-center justify-center text-2xl">🛡️</div>
+            <h3 id="p1-title" class="text-lg font-extrabold text-white">الإدارة والحماية</h3>
+            <p id="p1-desc" class="text-sm text-slate-300 leading-relaxed">حظر وطرد وإسكات وتحذيرات، قفل وفتح القنوات، وضع بطيء، AutoMod لمنع الروابط والمنشن الزائد، وإدارة نقاط الأعضاء.</p>
+          </div>
+
+          <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-300/35 flex items-center justify-center text-2xl">🎮</div>
+            <h3 id="p2-title" class="text-lg font-extrabold text-white">36 لعبة تفاعلية</h3>
+            <p id="p2-desc" class="text-sm text-slate-300 leading-relaxed">المحكمة، الإمبوستر، سباق السرعة، الروليت، XO بذكاء اصطناعي، الأعلام والعواصم، العلوم، البرمجة، المفرد والجمع، والمزيد.</p>
+          </div>
+
+          <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-300/35 flex items-center justify-center text-2xl">💎</div>
+            <h3 id="p3-title" class="text-lg font-extrabold text-white">الاقتصاد والمتجر</h3>
+            <p id="p3-desc" class="text-sm text-slate-300 leading-relaxed">مكافأة يومية مع سلسلة التزام (Streak)، مهام يومية وأسبوعية، متجر ألقاب وامتيازات يومية، تحويل ومبارزات نقاط وصناديق حظ.</p>
+          </div>
+
+          <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-300/35 flex items-center justify-center text-2xl">⚙️</div>
+            <h3 id="p4-title" class="text-lg font-extrabold text-white">الإعدادات والتذاكر</h3>
+            <p id="p4-desc" class="text-sm text-slate-300 leading-relaxed">تذاكر دعم بأزرار دائمة، اقتراحات بتصويت تفاعلي، سجل أحداث، ترحيب مخصص، رتب تلقائية، وربط المستويات بالرتب.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Demo Preview (Simulated Discord Liquid Glass Embed) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 liquid-glass glass-sheen rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-400/20 border border-indigo-300/35 text-xs font-bold text-indigo-200 mb-3">✨ <span id="demo-badge">معاينة تفاعلية</span></span>
+            <h2 id="demo-title" class="text-2xl font-black text-white">جرّب تفاعل أوامر MedBot هنا</h2>
+            <p id="demo-desc" class="text-sm text-slate-300 mt-1">اختر أحد الأوامر بالأسفل لمعاينة شكل الرد والوظيفة داخل الديسكورد.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="showDemo('games')" class="demo-btn nav-pill-active px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-white transition">/games</button>
+            <button type="button" onclick="showDemo('imposter')" class="demo-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-white transition">/imposter</button>
+            <button type="button" onclick="showDemo('court')" class="demo-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-white transition">/court</button>
+            <button type="button" onclick="showDemo('profile')" class="demo-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-white transition">/profile</button>
+            <button type="button" onclick="showDemo('shop')" class="demo-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 bg-white/5 text-white transition">/shop</button>
+          </div>
+
+          <div id="demo-output" class="rounded-2xl bg-black/45 border border-white/15 border-s-4 border-s-emerald-400 p-5 space-y-2 text-sm">
+            <div class="font-extrabold text-white flex items-center justify-between">
+              <span>🎮 صالة ألعاب MedBot</span>
+              <span class="text-[11px] font-mono text-emerald-300">Page 1/2 • 36 Games</span>
+            </div>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+              اختر اللعبة التي ترغب في خوضها من القائمة المنسدلة (25 لعبة في كل صفحة)، أو تنقّل بأزرار السابق والتالي، أو جرب زر <strong>لعبة عشوائية</strong>!
+            </p>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold">◀️ السابق</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold">▶️ التالي</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-[11px] font-bold text-emerald-200">🎲 لعبة عشوائية</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Items Live Showcase -->
+        <div class="lg:col-span-5 liquid-glass glass-sheen rounded-3xl p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="shop-preview-title" class="text-xl font-black text-white">🛒 متجر النقاط الرسمي</h3>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/35">/shop</span>
+          </div>
+          <p id="shop-preview-sub" class="text-xs text-slate-300">عناصر فعلية من البوت تمنح ألقابًا ومكافأة امتياز يومية (/claimperk):</p>
+          <div class="space-y-3 pt-1">
+            <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/12 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-white">👑 شارة VIP</div>
+                <div class="text-[11px] text-slate-300">لقب VIP • امتياز يومي +15 نقطة</div>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-amber-400/20 text-amber-200 font-mono font-bold text-xs shrink-0">100 pts</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/12 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-white">🎮 لقب اللاعب المحترف</div>
+                <div class="text-[11px] text-slate-300">لقب Pro Gamer • امتياز يومي +20 نقطة</div>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-amber-400/20 text-amber-200 font-mono font-bold text-xs shrink-0">180 pts</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/12 flex items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-sm text-white">🏅 ميدالية التميز</div>
+                <div class="text-[11px] text-slate-300">لقب Elite • امتياز يومي +25 نقطة</div>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-amber-400/20 text-amber-200 font-mono font-bold text-xs shrink-0">250 pts</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 pt-1">💡 يمكنك بيع أي عنصر عبر <code class="text-indigo-300 font-mono">/sell</code> واسترجاع 60% من سعره.</p>
+        </div>
+      </div>
+
+      <!-- Featured Games Grid -->
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="featured-games-title" class="text-xl sm:text-2xl font-black text-white">جميع الألعاب الـ 36 في صالة /games</h2>
+            <p id="featured-games-sub" class="text-xs sm:text-sm text-slate-300 mt-1">مرتبة ومطابقة لقائمة البوت مع زر نسخ فوري لكل لعبة.</p>
+          </div>
+          <button type="button" onclick="navigateTo('commands', 'games')" class="btn-liquid-ghost px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-200 border-emerald-300/30 self-start sm:self-auto">
+            <span id="view-all-games-btn">استعراض كل الأوامر</span> ←
+          </button>
+        </div>
+        <div id="home-games-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 2: COMMANDS & GAMES EXPLORER
+    ====================================================== -->
+    <section id="view-commands" class="hidden view-animate space-y-7">
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h1 id="cmds-page-title" class="text-2xl sm:text-4xl font-black text-white">مركز الأوامر والألعاب</h1>
+            <p id="cmds-page-desc" class="text-slate-300 text-sm sm:text-base mt-1">ابحث في أكثر من 90 أمر سلاش و36 لعبة، واضغط على أي بطاقة لنسخ الأمر مباشرة.</p>
+          </div>
+          <div class="relative w-full lg:w-80">
+            <input
+              id="cmd-search-input"
+              type="text"
+              oninput="renderCommands()"
+              placeholder="ابحث عن أمر أو لعبة (مثل imposter)..."
+              class="w-full px-4 py-3 rounded-2xl bg-black/40 backdrop-blur-md text-sm text-white placeholder-slate-400 border border-white/20 focus:outline-none focus:border-indigo-300 transition"
+            />
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="cmd-category-tabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-300 px-1">
+        <span id="cmd-count-label">جاري التحميل...</span>
+        <span id="cmd-copy-hint">اضغط على أي أمر لنسخه فورًا 📋</span>
+      </div>
+
+      <div id="commands-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 3: SYSTEMS & FEATURES + FAQ
+    ====================================================== -->
+    <section id="view-features" class="hidden view-animate space-y-8">
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-10 space-y-3">
+        <h1 class="text-2xl sm:text-4xl font-black text-white" id="feat-title">الأنظمة المتقدمة والمزايا</h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl" id="feat-sub">نظرة عميقة على كيفية عمل الأنظمة الداخلية في MedBot v2.0.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+          <div class="text-2xl">🛡️</div>
+          <h3 class="text-lg font-extrabold text-white">نظام الحماية التلقائية (AutoMod)</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            منع الروابط والدعوات (Anti-Links) ومنع المنشن الزائد (Anti-Spam) تلقائيًا مع تجاوز ذكي لأصحاب صلاحية إدارة الرسائل.
+          </p>
+          <div class="pt-2 font-mono text-xs text-indigo-300">/automod feature state</div>
+        </div>
+
+        <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+          <div class="text-2xl">🎫</div>
+          <h3 class="text-lg font-extrabold text-white">نظام التذاكر الدائم</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            أزرار فتح وإغلاق تذاكر مستمرة حتى بعد إعادة تشغيل البوت، مع إنشاء قناة خاصة تلقائيًا وتحديد صلاحيات الإدارة.
+          </p>
+          <div class="pt-2 font-mono text-xs text-indigo-300">/ticketsetup</div>
+        </div>
+
+        <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+          <div class="text-2xl">🎖️</div>
+          <h3 class="text-lg font-extrabold text-white">ربط المستويات بالرتب</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            اكسب XP من التفاعل والألعاب وارتقِ في المستوى تلقائيًا؛ عند الوصول لمستوى محدد يمنحك البوت الرتبة المرتبطة به فورًا.
+          </p>
+          <div class="pt-2 font-mono text-xs text-indigo-300">/levelrole level role</div>
+        </div>
+
+        <div class="liquid-glass-card glass-sheen rounded-3xl p-6 space-y-3">
+          <div class="text-2xl">🕵️</div>
+          <h3 class="text-lg font-extrabold text-white">ألعاب جماعية ذكية</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            لعبة الإمبوستر بأدوار سرية وتصويت، محكمة MedBot مع هيئة محلفين وتوزيع نقاط، سباق السرعة، ومبارزات PvP عبر /duel.
+          </p>
+          <div class="pt-2 font-mono text-xs text-indigo-300">/imposter • /court • /duel</div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-2xl font-black text-white">الأسئلة الشائعة (FAQ)</h2>
+        <div class="space-y-3" id="faq-list">
+          <div class="rounded-2xl bg-white/[0.05] border border-white/12 overflow-hidden accordion-item">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-start font-bold text-sm sm:text-base text-white">
+              <span>هل يعمل MedBot في الرسائل الخاصة (DM)؟</span>
+              <span class="accordion-chevron transition-transform duration-200">⌄</span>
+            </button>
+            <div class="accordion-content px-5 text-sm text-slate-300">
+              <p class="pb-4">لا، تم تصميم أوامر MedBot للعمل داخل السيرفرات فقط (Guild-Only) لضمان أفضل تجربة حماية وتفاعل جماعي.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.05] border border-white/12 overflow-hidden accordion-item">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-start font-bold text-sm sm:text-base text-white">
+              <span>كيف أغير لغة البوت في سيرفري؟</span>
+              <span class="accordion-chevron transition-transform duration-200">⌄</span>
+            </button>
+            <div class="accordion-content px-5 text-sm text-slate-300">
+              <p class="pb-4">استخدم الأمر <code class="font-mono text-indigo-300">/language</code> واختر العربية أو الإنجليزية (يتطلب صلاحية إدارة السيرفر).</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.05] border border-white/12 overflow-hidden accordion-item">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 flex items-center justify-between text-start font-bold text-sm sm:text-base text-white">
+              <span>كيف أفتح صالة الألعاب الكاملة؟</span>
+              <span class="accordion-chevron transition-transform duration-200">⌄</span>
+            </button>
+            <div class="accordion-content px-5 text-sm text-slate-300">
+              <p class="pb-4">اكتب <code class="font-mono text-indigo-300">/games</code> لتظهر لك قائمة منسدلة منظمة بصفحات (25 لعبة في كل صفحة) مع زر <strong>لعبة عشوائية</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 4: PRIVACY POLICY
+    ====================================================== -->
+    <section id="view-privacy" class="hidden view-animate space-y-6">
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="border-b border-white/15 pb-5">
+          <span class="inline-flex px-3 py-1 rounded-full bg-indigo-400/20 text-indigo-200 border border-indigo-300/35 text-xs font-bold mb-3">سياسة الخصوصية • Privacy Policy</span>
+          <h1 class="text-2xl sm:text-4xl font-black text-white">سياسة الخصوصية لـ MedBot</h1>
+          <p class="text-xs text-slate-400 mt-2 font-mono">آخر تحديث: ديسمبر 2026</p>
+        </div>
+
+        <div class="space-y-5 text-sm sm:text-base text-slate-200 leading-relaxed">
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">1. البيانات التي يتم تخزينها</h2>
+            <p class="text-slate-300">يخزن MedBot الحد الأدنى الضروري فقط لتشغيل وظائفه داخل السيرفر: معرّف السيرفر (Guild ID)، معرّف العضو (User ID)، النقاط والخبرة والمستوى، المقتنيات والألقاب، التحذيرات، وإعدادات القنوات والرتب التي يختارها مسؤولو السيرفر.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">2. محتوى الرسائل</h2>
+            <p class="text-slate-300">لا يقوم البوت بتخزين محادثاتك الدائمة في قواعد بيانات خارجية. تُحفظ آخر رسالة محذوفة أو معدّلة في ذاكرة مؤقتة (Cache) فقط لتشغيل أمري <code class="font-mono text-indigo-300">/snipe</code> و <code class="font-mono text-indigo-300">/editsnipe</code> وإرسالها لقناة السجلات إن كانت مفعلة.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">3. مشاركة البيانات وحذفها</h2>
+            <p class="text-slate-300">لا تتم مشاركة أو بيع أي بيانات لأطراف ثالثة مطلقًا. يمكنك طلب حذف بيانات سيرفرك أو بياناتك عبر إزالة البوت أو التواصل مع إدارة السيرفر ومطور البوت.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIEW 5: TERMS OF SERVICE
+    ====================================================== -->
+    <section id="view-terms" class="hidden view-animate space-y-6">
+      <div class="liquid-glass glass-sheen rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="border-b border-white/15 pb-5">
+          <span class="inline-flex px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/35 text-xs font-bold mb-3">شروط الخدمة • Terms of Service</span>
+          <h1 class="text-2xl sm:text-4xl font-black text-white">شروط استخدام MedBot</h1>
+          <p class="text-xs text-slate-400 mt-2 font-mono">آخر تحديث: ديسمبر 2026</p>
+        </div>
+
+        <div class="space-y-5 text-sm sm:text-base text-slate-200 leading-relaxed">
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">1. الاستخدام المقبول</h2>
+            <p class="text-slate-300">باستخدامك MedBot، فإنك توافق على الالتزام بشروط خدمة ديسكورد وعدم إساءة استخدام أوامر البوت أو محاولة تعطيل الخدمة أو استغلال الأخطاء البرمجية.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">2. مسؤولية السيرفر</h2>
+            <p class="text-slate-300">أوامر الإدارة والحماية والتذاكر تخضع لصلاحيات مسؤولي السيرفر أنفسهم، ولا يتحمل مطور البوت مسؤولية إساءة استخدام الصلاحيات من قبل المشرفين.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/12 space-y-2">
+            <h2 class="text-lg font-extrabold text-white">3. توفر الخدمة والتحديثات</h2>
+            <p class="text-slate-300">تُقدَّم الخدمة "كما هي" مع استمرار التطوير وإضافة المزايا والألعاب. نحتفظ بحق تعديل هذه الشروط أو الأوامر عند الحاجة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Liquid Glass Footer -->
+  <footer class="relative z-10 mt-14 border-t border-white/15 bg-black/45 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+      <div class="flex items-center gap-3">
+        <span class="font-black text-white text-sm">MedBot</span>
+        <span class="opacity-40">•</span>
+        <span>© 2026 جميع الحقوق محفوظة</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" onclick="navigateTo('commands')" class="hover:text-white transition">الأوامر</button>
+        <button type="button" onclick="navigateTo('features')" class="hover:text-white transition">المزايا</button>
+        <button type="button" onclick="navigateTo('privacy')" class="hover:text-white transition">الخصوصية</button>
+        <button type="button" onclick="navigateTo('terms')" class="hover:text-white transition">الشروط</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Invite Checklist Modal -->
+  <div id="invite-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="liquid-glass rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 relative">
+      <button type="button" onclick="closeInviteModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">✕</button>
+      <h3 class="text-xl font-black text-white">📋 دليل إضافة MedBot</h3>
+      <ol class="space-y-3 text-sm text-slate-200 list-decimal list-inside">
+        <li>اضغط على زر <strong>إضافة البوت</strong> واختر السيرفر المطلوب.</li>
+        <li>تأكد من تفعيل صلاحيات <strong>Slash Commands</strong> ورتبة البوت فوق الرتب التي سيديرها.</li>
+        <li>استخدم <code class="font-mono text-indigo-300">/language</code> لضبط اللغة، و <code class="font-mono text-indigo-300">/automod</code> لتفعيل الحماية.</li>
+        <li>استعرض كل شيء فورًا عبر <code class="font-mono text-emerald-300">/help</code> و <code class="font-mono text-emerald-300">/games</code>.</li>
+      </ol>
+      <div class="flex gap-2 pt-2">
+        <a
+          href="https://discord.com/oauth2/authorize?client_id=891281093330878494&permissions=8&integration_type=0&scope=bot%20applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-liquid-primary flex-1 text-center py-2.5 rounded-xl text-sm font-extrabold text-white"
+        >متابعة إلى Discord</a>
+        <button type="button" onclick="closeInviteModal()" class="btn-liquid-ghost px-4 py-2.5 rounded-xl text-sm font-bold text-white">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-black/80 backdrop-blur-xl border border-white/25 text-white text-xs sm:text-sm font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    تم النسخ!
+  </div>
+
+  <script>
+    const INVITE_URL = 'https://discord.com/oauth2/authorize?client_id=891281093330878494&permissions=8&integration_type=0&scope=bot%20applications.commands';
+
+    // ALL commands accurately synced with medbot-v2.py
+    const COMMANDS_DATA = [
+      // الإدارة والحماية (mod)
+      { cmd: '/ban', cat: 'mod', emoji: '🔨', ar: 'حظر عضو من السيرفر مع ذكر السبب.', en: 'Ban a member from the server with a reason.' },
+      { cmd: '/unban', cat: 'mod', emoji: '🔓', ar: 'فك الحظر عن مستخدم باستخدام المعرّف (ID).', en: 'Unban a user by their numeric ID.' },
+      { cmd: '/kick', cat: 'mod', emoji: '👢', ar: 'طرد عضو من السيرفر مع ذكر السبب.', en: 'Kick a member from the server.' },
+      { cmd: '/timeout', cat: 'mod', emoji: '🔇', ar: 'إسكات مؤقت لعضو بالدقائق (1 إلى 40320).', en: 'Timeout a member in minutes.' },
+      { cmd: '/untimeout', cat: 'mod', emoji: '🔊', ar: 'رفع الإسكات المؤقت عن عضو.', en: 'Remove timeout from a member.' },
+      { cmd: '/clear', cat: 'mod', emoji: '🧹', ar: 'حذف عدد محدد من الرسائل (1 إلى 100).', en: 'Purge 1 to 100 messages in the channel.' },
+      { cmd: '/lock', cat: 'mod', emoji: '🔒', ar: 'قفل القناة الحالية مؤقتًا أمام الإرسال.', en: 'Lock the current channel.' },
+      { cmd: '/unlock', cat: 'mod', emoji: '🔓', ar: 'فتح القناة وإعادة السماح بالإرسال.', en: 'Unlock the current channel.' },
+      { cmd: '/slowmode', cat: 'mod', emoji: '⏱️', ar: 'ضبط الوضع البطيء للقناة بالثواني.', en: 'Set channel slowmode delay in seconds.' },
+      { cmd: '/nick', cat: 'mod', emoji: '🏷️', ar: 'تغيير أو إعادة تعيين لقب عضو.', en: 'Change or reset a member nickname.' },
+      { cmd: '/warn', cat: 'mod', emoji: '⚠️', ar: 'تسجيل تحذير رسمي بحق عضو.', en: 'Record a warning for a member.' },
+      { cmd: '/warnings', cat: 'mod', emoji: '📋', ar: 'عرض سجل تحذيرات عضو محدد.', en: 'View all warnings for a member.' },
+      { cmd: '/role', cat: 'mod', emoji: '🎭', ar: 'إعطاء أو إزالة رتبة من عضو.', en: 'Toggle a role on a member.' },
+      { cmd: '/announce', cat: 'mod', emoji: '📢', ar: 'نشر إعلان منسّق في قناة محددة.', en: 'Post a formatted embed announcement.' },
+      { cmd: '/say', cat: 'mod', emoji: '💬', ar: 'إرسال رسالة باسم البوت في القناة.', en: 'Send a message as the bot.' },
+      { cmd: '/givepoints', cat: 'mod', emoji: '💎', ar: 'منح نقاط لعضو (للمسؤولين).', en: 'Give points to a member (Admin).' },
+      { cmd: '/removepoints', cat: 'mod', emoji: '📉', ar: 'خصم نقاط من عضو (للمسؤولين).', en: 'Deduct points from a member (Admin).' },
+      { cmd: '/resetpoints', cat: 'mod', emoji: '🔄', ar: 'تصفير نقاط عضو بالكامل (للمسؤولين).', en: 'Reset a member points balance (Admin).' },
+
+      // الإعدادات والتذاكر (cfg)
+      { cmd: '/language', cat: 'cfg', emoji: '🌐', ar: 'تغيير لغة البوت في السيرفر (عربي / إنجليزي).', en: 'Switch bot language (Arabic / English).' },
+      { cmd: '/automod', cat: 'cfg', emoji: '🛡️', ar: 'تفعيل أو تعطيل منع الروابط ومنع المنشن الزائد.', en: 'Configure Anti-Links and Anti-Spam.' },
+      { cmd: '/levelrole', cat: 'cfg', emoji: '🎖️', ar: 'ربط مستوى معين برتبة تُمنح تلقائيًا.', en: 'Assign a role automatically at a level.' },
+      { cmd: '/setwelcome', cat: 'cfg', emoji: '✨', ar: 'تحديد قناة الترحيب مع دعم نص مخصص.', en: 'Set welcome channel and custom text.' },
+      { cmd: '/disablewelcome', cat: 'cfg', emoji: '🔕', ar: 'تعطيل رسائل الترحيب.', en: 'Disable welcome messages.' },
+      { cmd: '/autorole', cat: 'cfg', emoji: '🤖', ar: 'ضبط رتبة تلقائية للأعضاء أو البوتات عند الدخول.', en: 'Configure auto role for members or bots.' },
+      { cmd: '/setlogs', cat: 'cfg', emoji: '📜', ar: 'تحديد قناة سجل الأحداث (حذف/تعديل/دخول/خروج).', en: 'Set server logs channel.' },
+      { cmd: '/disablelogs', cat: 'cfg', emoji: '🔕', ar: 'تعطيل قناة سجل الأحداث.', en: 'Disable logs channel.' },
+      { cmd: '/setsuggestions', cat: 'cfg', emoji: '💡', ar: 'تحديد قناة استقبال الاقتراحات والتصويت عليها.', en: 'Set suggestions voting channel.' },
+      { cmd: '/guildconfig', cat: 'cfg', emoji: '⚙️', ar: 'عرض جميع إعدادات السيرفر الحالية.', en: 'View full server configuration.' },
+      { cmd: '/ticketsetup', cat: 'cfg', emoji: '🎫', ar: 'إرسال لوحة فتح التذاكر الدائمة بأزرار تفاعلية.', en: 'Post the persistent support ticket panel.' },
+
+      // الألعاب (games) - 36 لعبة وأوامر سلاش مرتبطة
+      { cmd: '/games', cat: 'games', emoji: '🎮', ar: 'فتح صالة الألعاب الكاملة (36 لعبة بصفحات + لعبة عشوائية).', en: 'Open full games lounge (36 games, paged + random).' },
+      { cmd: '/court', cat: 'games', emoji: '⚖️', ar: 'لعبة المحكمة الجماعية مع تصويت مذنب/بريء وإصدار الحكم.', en: 'Multiplayer court trial with voting and verdict.' },
+      { cmd: '/imposter', cat: 'games', emoji: '🕵️', ar: 'لعبة الإمبوستر الجماعية (3–10 لاعبين) بأدوار سرية وتصويت.', en: 'Multiplayer Imposter game (3–10 players).' },
+      { cmd: '/grouprace', cat: 'games', emoji: '⚡', ar: 'سباق أسئلة سريع جماعي والفائز الأسرع يكسب +18 نقطة.', en: 'Competitive group speed trivia race.' },
+      { cmd: '/roulette', cat: 'games', emoji: '🎡', ar: 'روليت الحظ الجماعية (2–6 لاعبين) والناجي الأخير يفوز.', en: 'Multiplayer luck roulette (2–6 players).' },
+      { cmd: '/xo', cat: 'games', emoji: '❌', ar: 'لعبة إكس أو ضد عضو أو ضد ذكاء البوت (سهل/متوسط/صعب).', en: 'Tic-Tac-Toe vs friend or AI bot.' },
+      { cmd: '/flag', cat: 'games', emoji: '🏳️', ar: 'تخمين اسم الدولة من العلم (85 علمًا متنوعًا).', en: 'Guess the country flag (85 flags).' },
+      { cmd: '/capitals', cat: 'games', emoji: '🏛️', ar: 'مسابقة عواصم الدول (85 عاصمة عربية وعالمية).', en: 'World capitals quiz (85 capitals).' },
+      { cmd: '/duel', cat: 'games', emoji: '⚔️', ar: 'مبارزة PvP تفاعلية على نقاط بين عضوين.', en: 'Interactive PvP points duel between two members.' },
+      { cmd: '/rps', cat: 'games', emoji: '✊', ar: 'لعبة حجرة ورقة مقص بأزرار تفاعلية.', en: 'Rock Paper Scissors with buttons.' },
+      { cmd: '/rpsduel', cat: 'games', emoji: '🤜', ar: 'تحدي حجرة ورقة مقص سريع.', en: 'Quick RPS duel command.' },
+      { cmd: '/dicebattle', cat: 'games', emoji: '🎲', ar: 'مبارزة نرد ضد MedBot.', en: 'Dice battle against MedBot.' },
+      { cmd: '/trivia', cat: 'games', emoji: '📚', ar: 'أسئلة معلومات عامة وتقنية متنوعة.', en: 'General knowledge and tech trivia.' },
+      { cmd: '/dailytrivia', cat: 'games', emoji: '🗓️', ar: 'سؤال اليوم المتجدد بمكافأة +20 نقطة لأول إجابة صحيحة.', en: 'Daily renewed trivia challenge (+20 pts).' },
+      { cmd: '/truefalse', cat: 'games', emoji: '✅', ar: 'تحدي حقيقة أم كذب مع توضيح المعلومة.', en: 'True or False quiz with explanations.' },
+      { cmd: '/riddle', cat: 'games', emoji: '🧩', ar: 'فزورة وذكاء مع نافذة إدخال الحل وتلميح.', en: 'Riddle game with modal answer check & hint.' },
+      { cmd: '/scramble', cat: 'games', emoji: '🔀', ar: 'ترتيب الحروف المبعثرة لمعرفة الكلمة.', en: 'Unscramble shuffled letters.' },
+      { cmd: '/guess', cat: 'games', emoji: '🎯', ar: 'تخمين الرقم السري ضمن مدى تختاره (10 إلى 1000).', en: 'Guess the secret number.' },
+      { cmd: '/antonym', cat: 'games', emoji: '🔄', ar: 'اختبار مضاد الكلمة (عربي وإنجليزي).', en: 'Word antonyms quiz.' },
+      { cmd: '/synonym', cat: 'games', emoji: '📖', ar: 'اختبار مرادف الكلمة (عربي وإنجليزي).', en: 'Word synonyms quiz.' },
+      { cmd: '/singular', cat: 'games', emoji: '📝', ar: 'اختبار مفرد الكلمات العربية.', en: 'Arabic singular word quiz.' },
+      { cmd: '/plural', cat: 'games', emoji: '📚', ar: 'اختبار جمع الكلمات العربية.', en: 'Arabic plural word quiz.' },
+      { cmd: '/science', cat: 'games', emoji: '🔬', ar: 'تحدي أسئلة العلوم والكيمياء والفيزياء.', en: 'Science quiz challenge.' },
+      { cmd: '/coding', cat: 'games', emoji: '💻', ar: 'تحدي البرمجة (Python, Git, SQL, Web).', en: 'Coding & development quiz.' },
+      { cmd: '/oddoneout', cat: 'games', emoji: '🔎', ar: 'استخرج الكلمة الشاذة التي لا تنتمي للمجموعة.', en: 'Find the odd one out.' },
+      { cmd: '/proverb', cat: 'games', emoji: '📜', ar: 'أكمل المثل أو الحكمة العربية الشهيرة.', en: 'Complete the Arabic proverb.' },
+      { cmd: '/mathduel', cat: 'games', emoji: '➕', ar: 'تحدي حساب سريع تنافسي في الشات خلال 15 ثانية.', en: 'Competitive speed math duel in chat.' },
+      { cmd: '/8ball', cat: 'games', emoji: '🎱', ar: 'اسأل الكرة السحرية عن أي سؤال.', en: 'Ask the Magic 8-Ball.' },
+      { cmd: '/coinflip', cat: 'games', emoji: '🪙', ar: 'رمي عملة معدنية (وجه / كتابة).', en: 'Flip a coin (Heads / Tails).' },
+
+      // الاقتصاد والنقاط والمتجر (eco)
+      { cmd: '/daily', cat: 'eco', emoji: '🎁', ar: 'استلام المكافأة اليومية مع زيادة سلسلة الالتزام.', en: 'Claim daily points reward & streak bonus.' },
+      { cmd: '/streak', cat: 'eco', emoji: '🔥', ar: 'عرض سلسلة الالتزام اليومي الخاصة بك أو لعضو.', en: 'View daily check-in streak.' },
+      { cmd: '/quests', cat: 'eco', emoji: '🎯', ar: 'المهمة اليومية (فوز 3 ألعاب = +40 نقطة).', en: 'Daily quest (+40 pts for 3 wins).' },
+      { cmd: '/weeklyquest', cat: 'eco', emoji: '🗓️', ar: 'المهمة الأسبوعية (فوز 10 ألعاب = +120 نقطة).', en: 'Weekly quest (+120 pts for 10 wins).' },
+      { cmd: '/claimperk', cat: 'eco', emoji: '👑', ar: 'استلام مكافأة الامتياز اليومية لمقتنيات المتجر.', en: 'Claim daily perk bonus from shop items.' },
+      { cmd: '/shop', cat: 'eco', emoji: '🛒', ar: 'عرض عناصر متجر النقاط (VIP / Pro Gamer / Elite).', en: 'Browse the points shop.' },
+      { cmd: '/buy', cat: 'eco', emoji: '💳', ar: 'شراء عنصر من المتجر بنقاطك.', en: 'Buy an item from the shop.' },
+      { cmd: '/useitem', cat: 'eco', emoji: '🎖️', ar: 'تفعيل لقب عنصر تملكه في بطاقتك الشخصية.', en: 'Activate title from an owned item.' },
+      { cmd: '/sell', cat: 'eco', emoji: '💱', ar: 'بيع عنصر من حقيبتك واسترجاع 60% من سعره.', en: 'Sell an owned item for 60% refund.' },
+      { cmd: '/balance', cat: 'eco', emoji: '💰', ar: 'عرض رصيد النقاط والمستوى والانتصارات.', en: 'Check points balance and stats.' },
+      { cmd: '/rank', cat: 'eco', emoji: '🏅', ar: 'بطاقة المستوى مع شريط تقدم الـ XP والمقتنيات.', en: 'View rank card and XP progress bar.' },
+      { cmd: '/profile', cat: 'eco', emoji: '🪪', ar: 'بطاقة العضو الشاملة (اللقب، السلسلة، الحالة، التحذيرات).', en: 'Full member profile card.' },
+      { cmd: '/transfer', cat: 'eco', emoji: '💸', ar: 'تحويل نقاط إلى عضو آخر في السيرفر.', en: 'Transfer points to another member.' },
+      { cmd: '/rob', cat: 'eco', emoji: '🎯', ar: 'منافسة ودية كل ساعة على نقاط عضو آخر.', en: 'Friendly hourly points challenge.' },
+      { cmd: '/chest', cat: 'eco', emoji: '🎁', ar: 'فتح أحد 3 صناديق سحرية للفوز بنقاط مفاجئة.', en: 'Open a mystery chest for random points.' },
+      { cmd: '/leaderboard', cat: 'eco', emoji: '🏆', ar: 'عرض لوحة متصدري السيرفر بالنقاط والمستوى.', en: 'Server points leaderboard.' },
+
+      // التفاعل والأدوات والمعلومات (utils)
+      { cmd: '/snipe', cat: 'utils', emoji: '🕵️', ar: 'استرجاع آخر رسالة محذوفة في القناة.', en: 'View the last deleted message.' },
+      { cmd: '/editsnipe', cat: 'utils', emoji: '✏️', ar: 'عرض آخر رسالة معدّلة (قبل وبعد).', en: 'View the last edited message.' },
+      { cmd: '/ship', cat: 'utils', emoji: '💫', ar: 'مقياس التوافق الترفيهي بين عضوين.', en: 'Fun compatibility meter between two members.' },
+      { cmd: '/choose', cat: 'utils', emoji: '🎲', ar: 'اختيار عشوائي من قائمة خيارات مفصولة بـ | أو ,.', en: 'Pick randomly from custom options.' },
+      { cmd: '/quote', cat: 'utils', emoji: '✨', ar: 'عرض اقتباس تحفيزي أو برمجي عشوائي.', en: 'Random motivational or dev quote.' },
+      { cmd: '/focus', cat: 'utils', emoji: '🧘', ar: 'بدء جلسة تركيز ومذاكرة مؤقتة (5 إلى 180 دقيقة).', en: 'Start a timed focus session.' },
+      { cmd: '/timer', cat: 'utils', emoji: '⏳', ar: 'عداد تنازلي تفاعلي بالثواني مع زر إلغاء.', en: 'Interactive countdown timer in seconds.' },
+      { cmd: '/remind', cat: 'utils', emoji: '⏰', ar: 'ضبط تذكير شخصي بالدقائق.', en: 'Set a personal reminder.' },
+      { cmd: '/giveaway', cat: 'utils', emoji: '🎉', ar: 'إنشاء سحب تفاعلي بزر مشاركة واختيار فائزين.', en: 'Start an interactive giveaway.' },
+      { cmd: '/suggest', cat: 'utils', emoji: '💡', ar: 'إرسال اقتراح مع تصويت دائم (موافق / معارض).', en: 'Submit a suggestion with voting.' },
+      { cmd: '/poll', cat: 'utils', emoji: '📊', ar: 'إنشاء استطلاع رأي سريع بخيارين.', en: 'Create an interactive poll.' },
+      { cmd: '/afk', cat: 'utils', emoji: '💤', ar: 'تفعيل وضع الغياب والرد التلقائي عند المنشن.', en: 'Set AFK status with auto notice.' },
+      { cmd: '/avatar', cat: 'utils', emoji: '🖼️', ar: 'عرض صورة أي عضو بأعلى جودة.', en: 'View a member avatar in HD.' },
+      { cmd: '/roll', cat: 'utils', emoji: '🎲', ar: 'رمي نرد بعدد أوجه مخصص (2 إلى 1000).', en: 'Roll a custom-sided die.' },
+      { cmd: '/rate', cat: 'utils', emoji: '⭐', ar: 'تقييم ترفيهي عشوائي من 100 لأي شيء.', en: 'Fun random rating out of 100.' },
+      { cmd: '/reverse', cat: 'utils', emoji: '🔁', ar: 'عكس أي نص تكتبه فورًا.', en: 'Reverse any text instantly.' },
+      { cmd: '/passwordgen', cat: 'utils', emoji: '🔐', ar: 'توليد كلمة مرور قوية وعشوائية (رسالة خاصة بك).', en: 'Generate a strong random password (ephemeral).' },
+      { cmd: '/ping', cat: 'utils', emoji: '📡', ar: 'فحص سرعة استجابة البوت (Latency).', en: 'Check bot latency.' },
+      { cmd: '/uptime', cat: 'utils', emoji: '⏱️', ar: 'عرض مدة تشغيل البوت منذ آخر إعادة تشغيل.', en: 'Check bot uptime.' },
+      { cmd: '/botstats', cat: 'utils', emoji: '🤖', ar: 'ملخص إحصائيات البوت وعدد الأوامر والألعاب.', en: 'Bot stats summary.' },
+      { cmd: '/membercount', cat: 'utils', emoji: '👥', ar: 'عدد الأعضاء الفعليين والبوتات بالسيرفر.', en: 'Show server member count.' },
+      { cmd: '/roleinfo', cat: 'utils', emoji: '🎭', ar: 'عرض تفاصيل رتبة (اللون، الترتيب، العدد).', en: 'View details of a role.' },
+      { cmd: '/serverstats', cat: 'utils', emoji: '📊', ar: 'إحصائيات شاملة للسيرفر وحالة الحماية.', en: 'Detailed server statistics & AutoMod.' },
+      { cmd: '/userinfo', cat: 'utils', emoji: '🪪', ar: 'معلومات عضو وتاريخ الإنشاء والرتب.', en: 'View member info.' },
+      { cmd: '/serverinfo', cat: 'utils', emoji: '🏰', ar: 'معلومات السيرفر العامة والقنوات والمالك.', en: 'View general server info.' },
+      { cmd: '/help', cat: 'utils', emoji: '📖', ar: 'قائمة المساعدة التفاعلية لجميع الأقسام.', en: 'Interactive command guide.' },
+    ];
+
+    // Exact 36 Games inside ALL_GAMES_MENU_EXTENDED in medbot-v2.py
+    const GAMES_36 = [
+      ['🎡', 'Multiplayer Luck Roulette', 'روليت الحظ'],
+      ['💣', 'Defuse Bomb', 'تفكيك القنبلة'],
+      ['🧠', 'Memory Challenge', 'تحدي الذاكرة'],
+      ['🏳️', 'Guess the Flag', 'تخمين العلم'],
+      ['🏛️', 'World Capitals', 'عواصم الدول'],
+      ['🔗', 'Word Chain', 'سلسلة الكلمات'],
+      ['❌', 'Tic-Tac-Toe', 'إكس أو'],
+      ['✊', 'Rock Paper Scissors', 'حجرة ورقة مقص'],
+      ['📚', 'Trivia', 'معلومات عامة'],
+      ['✅', 'True or False', 'حقيقة أم كذب'],
+      ['🧩', 'Riddle', 'فزورة وذكاء'],
+      ['🪢', 'Hangman', 'الكلمة المخفية'],
+      ['🤔', 'Would You Rather', 'لو خيروك'],
+      ['🔢', 'Number Sequence', 'إكمال المتتابعة'],
+      ['⚖️', 'Odd or Even', 'زوجي أم فردي'],
+      ['📈', 'Higher or Lower', 'أعلى أم أقل'],
+      ['😀', 'Emoji Guess', 'خمن الإيموجي'],
+      ['⌨️', 'Fast Type', 'سرعة الكتابة'],
+      ['🎨', 'Color Match', 'تحدي الألوان'],
+      ['⚡', 'Reaction Speed', 'سرعة الضغط'],
+      ['🔀', 'Word Scramble', 'ترتيب الحروف'],
+      ['🎯', 'Number Guess', 'تخمين الرقم'],
+      ['➕', 'Quick Math', 'حساب سريع'],
+      ['🎲', 'Dice Duel', 'مبارزة نرد'],
+      ['🪙', 'Coin Flip', 'رمي عملة'],
+      ['🔄', 'Word Antonyms', 'مضاد الكلمة'],
+      ['📖', 'Word Synonyms', 'مرادف الكلمة'],
+      ['🔬', 'Science Quiz', 'تحدي العلوم'],
+      ['💻', 'Coding Quiz', 'تحدي البرمجة'],
+      ['🔎', 'Odd One Out', 'الكلمة الشاذة'],
+      ['📜', 'Complete Proverb', 'أكمل المثل'],
+      ['📝', 'Arabic Singular', 'مفرد الكلمة'],
+      ['📚', 'Arabic Plural', 'جمع الكلمة'],
+      ['⚖️', 'MedBot Court', 'لعبة المحكمة'],
+      ['🕵️', 'Imposter Game', 'لعبة الإمبوستر'],
+      ['⚡', 'Speed Trivia Race', 'سباق جماعي'],
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', ar: 'الكل', en: 'All', emoji: '✨' },
+      { id: 'games', ar: 'الألعاب والمنافسات', en: 'Games', emoji: '🎮' },
+      { id: 'mod', ar: 'الإدارة والحماية', en: 'Moderation', emoji: '🛡️' },
+      { id: 'cfg', ar: 'الإعدادات والتذاكر', en: 'Setup', emoji: '⚙️' },
+      { id: 'eco', ar: 'النقاط والمتجر', en: 'Economy', emoji: '💎' },
+      { id: 'utils', ar: 'الأدوات والمعلومات', en: 'Tools & Info', emoji: '🧰' },
+    ];
+
+    const DEMO_CONTENT = {
+      games: {
+        title: '🎮 صالة ألعاب MedBot',
+        badge: 'Page 1/2 • 36 Games',
+        border: 'border-s-emerald-400',
+        body: 'اختر اللعبة التي ترغب في خوضها من القائمة المنسدلة (25 لعبة في كل صفحة)، أو تنقّل بأزرار السابق والتالي، أو جرب زر <strong>لعبة عشوائية</strong>!',
+        chips: ['◀️ السابق', '▶️ التالي', '🎲 لعبة عشوائية'],
+      },
+      imposter: {
+        title: '🕵️ لعبة الإمبوستر (Who is the Imposter?)',
+        badge: '3–10 Players',
+        border: 'border-s-indigo-400',
+        body: 'انضم للجولة! المواطنون يحصلون على الكلمة السرية، والإمبوستر يحصل على تلميح عام فقط. اضغط <strong>اكشف دوري السري</strong> ثم صوّتوا لكشفه!',
+        chips: ['👁️ اكشف دوري السري', '🗳️ تصويت ضد مشتبه', '🏁 إنهاء التصويت'],
+      },
+      court: {
+        title: '⚖️ محكمة MedBot — قضية شريحة البيتزا الأخيرة 🍕',
+        badge: 'Interactive Trial',
+        border: 'border-s-rose-400',
+        body: '<strong>التهمة:</strong> المتهم أكل آخر شريحة بيتزا من الثلاجة دون استئذان وقال إنه كان يتأكد من صلاحيتها. صوّت الآن لإصدار الحكم!',
+        chips: ['⚖️ مذنب', '✨ بريء', '🔨 إصدار الحكم'],
+      },
+      profile: {
+        title: '🪪 بطاقة العضو الشاملة',
+        badge: 'Lv.12 • VIP',
+        border: 'border-s-sky-400',
+        body: '<code>[▰▰▰▰▰▰▰▱▱▱]</code> <strong>70/100 XP</strong><br/>⭐ المستوى: <strong>12</strong> • 💎 النقاط: <strong>420</strong> • 🔥 السلسلة: <strong>6 أيام</strong> • 🏆 الانتصارات: <strong>28</strong>',
+        chips: ['🎖️ اللقب: VIP', '💤 الحالة: متصل', '🎒 المقتنيات: 2'],
+      },
+      shop: {
+        title: '🛒 متجر النقاط الرسمي',
+        badge: '/buy • /sell',
+        border: 'border-s-amber-400',
+        body: 'استبدل نقاطك بشارات وألقاب فاخرة تمنحك مكافآت امتياز يومية عبر <code>/claimperk</code>. يمكنك بيع أي عنصر لاحقًا واسترجاع 60% من سعره.',
+        chips: ['👑 VIP (100)', '🎮 Pro Gamer (180)', '🏅 Elite (250)'],
+      },
+    };
+
+    let currentLang = 'ar';
+    let currentCategory = 'all';
+
+    function showDemo(key) {
+      const d = DEMO_CONTENT[key];
+      if (!d) return;
+      document.querySelectorAll('.demo-btn').forEach(btn => {
+        btn.classList.toggle('nav-pill-active', btn.textContent.trim() === '/' + key);
+      });
+      const out = document.getElementById('demo-output');
+      out.className = `rounded-2xl bg-black/45 border border-white/15 border-s-4 ${d.border} p-5 space-y-2 text-sm view-animate`;
+      out.innerHTML = `
+        <div class="font-extrabold text-white flex items-center justify-between gap-2">
+          <span>${d.title}</span>
+          <span class="text-[11px] font-mono text-slate-300">${d.badge}</span>
+        </div>
+        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${d.body}</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          ${d.chips.map(c => `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold">${c}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast(currentLang === 'ar' ? `تم النسخ: ${txt}` : `Copied: ${txt}`);
+    }
+
+    function copyInviteLink() {
+      copyText(INVITE_URL);
+    }
+
+    function navigateTo(view, category) {
+      ['home', 'commands', 'features', 'privacy', 'terms'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('nav-pill-active', btn.dataset.nav === view);
+      });
+      if (category) {
+        currentCategory = category;
+      }
+      if (view === 'commands') {
+        renderCategoryTabs();
+        renderCommands();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      if (typeof force === 'boolean') {
+        menu.classList.toggle('hidden', !force);
+      } else {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    function openInviteModal() {
+      document.getElementById('invite-modal').classList.remove('hidden');
+    }
+
+    function closeInviteModal() {
+      document.getElementById('invite-modal').classList.add('hidden');
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.accordion-item');
+      item.classList.toggle('accordion-open');
+    }
+
+    function renderHomeGames() {
+      const grid = document.getElementById('home-games-preview');
+      if (!grid) return;
+      grid.innerHTML = GAMES_36.map(([emoji, en, ar]) => `
+        <div class="p-3 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 hover:border-white/30 transition flex items-center gap-2.5">
+          <span class="text-lg shrink-0">${emoji}</span>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${currentLang === 'ar' ? ar : en}</div>
+            <div class="text-[10px] text-slate-400 truncate">${currentLang === 'ar' ? en : ar}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCategoryTabs() {
+      const wrap = document.getElementById('cmd-category-tabs');
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const active = cat.id === currentCategory;
+        const label = currentLang === 'ar' ? cat.ar : cat.en;
+        return `
+          <button
+            type="button"
+            onclick="currentCategory='${cat.id}'; renderCategoryTabs(); renderCommands();"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${active ? 'nav-pill-active' : 'bg-white/[0.06] border-white/12 text-slate-200 hover:bg-white/[0.12]'}"
+          >${cat.emoji} ${label}</button>
+        `;
+      }).join('');
+    }
+
+    function renderCommands() {
+      const grid = document.getElementById('commands-grid');
+      const searchEl = document.getElementById('cmd-search-input');
+      const q = (searchEl?.value || '').trim().toLowerCase();
+
+      const filtered = COMMANDS_DATA.filter(item => {
+        const matchCat = currentCategory === 'all' || item.cat === currentCategory;
+        const matchQ = !q || item.cmd.toLowerCase().includes(q) || item.ar.toLowerCase().includes(q) || item.en.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const countLbl = document.getElementById('cmd-count-label');
+      if (countLbl) {
+        countLbl.textContent = currentLang === 'ar'
+          ? `عرض ${filtered.length} من أصل ${COMMANDS_DATA.length} أمر`
+          : `Showing ${filtered.length} of ${COMMANDS_DATA.length} commands`;
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full liquid-glass rounded-3xl p-10 text-center text-slate-300 font-bold">${currentLang === 'ar' ? 'لا توجد أوامر مطابقة للبحث.' : 'No matching commands found.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <button
+          type="button"
+          onclick="copyText('${item.cmd}')"
+          class="liquid-glass-card glass-sheen text-start rounded-2xl p-4 sm:p-5 flex flex-col gap-2.5 group"
+        >
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="inline-flex items-center gap-2 font-mono font-bold text-sm text-indigo-200 bg-indigo-400/15 border border-indigo-300/30 px-2.5 py-1 rounded-xl">
+              <span>${item.emoji}</span>
+              <span>${item.cmd}</span>
+            </span>
+            <span class="text-[11px] text-slate-400 group-hover:text-white transition">📋</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${currentLang === 'ar' ? item.ar : item.en}</p>
+        </button>
+      `).join('');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.body.dataset.lang = currentLang;
+      document.getElementById('lang-label').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+
+      const t = {
+        ar: {
+          tagline: 'إدارة • 36 لعبة • نقاط ومتجر',
+          invite: 'إضافة البوت',
+          checklist: 'دليل الإضافة',
+          heroBadge: 'إصدار MedBot v2.0 • 90+ أمر سلاش • 36 لعبة تفاعلية',
+          heroInvite: 'أضف MedBot إلى سيرفرك',
+          explore: 'تصفّح الأوامر',
+          copyLink: 'نسخ الرابط',
+          search: 'ابحث عن أمر أو لعبة (مثل imposter)...',
+          cmdsTitle: 'مركز الأوامر والألعاب',
+          cmdsDesc: 'ابحث في أكثر من 90 أمر سلاش و36 لعبة، واضغط على أي بطاقة لنسخ الأمر مباشرة.',
+        },
+        en: {
+          tagline: 'Mod • 36 Games • Economy',
+          invite: 'Add Bot',
+          checklist: 'Setup Guide',
+          heroBadge: 'MedBot v2.0 • 90+ Slash Commands • 36 Interactive Games',
+          heroInvite: 'Add MedBot to Your Server',
+          explore: 'Explore Commands',
+          copyLink: 'Copy Invite',
+          search: 'Search any command or game (e.g. imposter)...',
+          cmdsTitle: 'Commands & Games Center',
+          cmdsDesc: 'Browse 90+ slash commands and 36 games. Click any card to copy the command.',
+        }
+      }[currentLang];
+
+      document.getElementById('brand-tagline').textContent = t.tagline;
+      document.getElementById('nav-invite-label').textContent = t.invite;
+      document.getElementById('checklist-btn-text').textContent = t.checklist;
+      document.getElementById('hero-badge').textContent = t.heroBadge;
+      document.getElementById('hero-invite-text').textContent = t.heroInvite;
+      document.getElementById('explore-cmds-text').textContent = t.explore;
+      document.getElementById('copy-invite-text').textContent = t.copyLink;
+      document.getElementById('cmd-search-input').placeholder = t.search;
+      document.getElementById('cmds-page-title').textContent = t.cmdsTitle;
+      document.getElementById('cmds-page-desc').textContent = t.cmdsDesc;
+
+      renderHomeGames();
+      renderCategoryTabs();
+      renderCommands();
+    }
+
+    // Specular liquid sheen tracking
+    document.addEventListener('pointermove', (e) => {
+      document.querySelectorAll('.glass-sheen').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty('--mx', x + '%');
+        el.style.setProperty('--my', y + '%');
+      });
+    });
+
+    // Init
+    renderHomeGames();
+    renderCategoryTabs();
+    renderCommands();
+  </script>
+</body>
+</html>
